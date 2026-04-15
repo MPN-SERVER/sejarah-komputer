@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Evolusi Komputer Interaktif</title>
+    <style>
+        /* CSS STYLE */
+        :root {
+            --primary: #4f46e5;
+            --primary-hover: #4338ca;
+            --bg-color: #f1f5f9;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 850px;
+            width: 100%;
+            margin-top: 40px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            color: var(--primary);
+            letter-spacing: -1px;
+        }
+
+        .subtitle {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+        }
+
+        /* Navigasi Generasi */
+        .nav-container {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            padding: 12px 20px;
+            font-family:'Inter', system-ui, -apple-system, sans-serif;
+            border: 2px solid transparent;
+            background: #e2e8f0;
+            cursor: pointer;
+            border-radius: 12px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            color: var(--text-main);
+        }
+
+        .tab-btn:hover {
+            background: #cbd5e1;
+        }
+
+        .tab-btn.active {
+            background: var(--primary);
+            color: white;
+            box-shadow: 0 10px 15px -3px rgba(79, 70, 229, 0.3);
+        }
+
+        /* Kartu Konten */
+        .content-card {
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 24px;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.05);
+            position: relative;
+            min-height: 350px;
+            transition: opacity 0.3s ease, transform 0.3s ease;
+            margin-bottom: 40px;
+        }
+
+        .content-card h2 {
+            margin-top: 0;
+            color: var(--primary);
+            font-size: 1.8rem;
+            border-bottom: 2px solid #f1f5f9;
+            padding-bottom: 15px;
+        }
+
+        .highlight {
+            display: inline-block;
+            background: #e0e7ff;
+            color: var(--primary);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+
+        ul {
+            padding-left: 20px;
+            line-height: 1.8;
+        }
+
+        .example-box {
+            margin-top: 20px;
+            padding: 15px;
+            background: #f8fafc;
+            border-left: 4px solid var(--primary);
+            border-radius: 4px;
+        }
+
+        /* Sejarah Section */
+        .history-section {
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 24px;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05);
+            line-height: 1.7;
+        }
+
+        .history-section h2 {
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        .history-section p {
+            margin-bottom: 15px;
+            color: #334155;
+        }
+
+        /* Loading Animation */
+        .loader-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 24px;
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 10;
+        }
+
+        .img-container {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #f8fafc;
+            border-radius: 15px;
+            overflow: hidden;
+            margin-bottom: 20px;
+        }
+
+        .img-container img {
+            width: 100%;
+            max-height: 300px;
+            object-fit: contain;
+            border-radius: 12px;
+        }
+
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 4px solid #f1f5f9;
+            border-top: 4px solid var(--primary);
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            margin-bottom: 10px;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .loading-blur {
+            filter: blur(4px);
+            opacity: 0.6;
+        }
+
+        @media (max-width: 600px) {
+            h1 { font-size: 1.8rem; }
+            .tab-btn { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>Sejarah Teknologi Informasi</h1>
+            <p class="subtitle">Pelajari perjalanan teknologi dari masa ke masa</p>
+        </header>
+
+        <nav class="nav-container">
+            <button class="tab-btn active" onclick="changeGen(1)">Generasi 1</button>
+            <button class="tab-btn" onclick="changeGen(2)">Generasi 2</button>
+            <button class="tab-btn" onclick="changeGen(3)">Generasi 3</button>
+            <button class="tab-btn" onclick="changeGen(4)">Generasi 4</button>
+            <button class="tab-btn" onclick="changeGen(5)">Generasi 5</button>
+        </nav>
+
+        <div class="content-card">
+            <div id="loader" class="loader-overlay">
+                <div class="spinner"></div>
+                <p style="font-weight: 600; color: var(--primary);">Menyiapkan data...</p>
+            </div>
+
+            <div class="img-container">
+                <img id="gen-img" src="" alt="Gambar Generasi">
+            </div>
+
+            <div id="content-body"></div>
+        </div>
+
+        <div class="history-section">
+            <h2>Sejarah Singkat Perkembangan Komputer</h2>
+            <p>Sejarah komputer dimulai jauh sebelum era elektronik. Awalnya, "komputer" adalah istilah untuk orang yang melakukan perhitungan aritmatika. Penemuan <strong>Abacus</strong> ribuan tahun lalu adalah titik awal alat bantu hitung, diikuti oleh mesin mekanik buatan <strong>Charles Babbage</strong> yang dikenal sebagai "Bapak Komputer" pada abad ke-19.</p>
+            
+            <p>Titik balik besar terjadi selama Perang Dunia II, di mana kebutuhan untuk memecahkan kode rahasia mendorong terciptanya komputer elektronik pertama. Sejak saat itu, teknologi tidak pernah berhenti berkembang. Kita berpindah dari tabung vakum yang memenuhi satu ruangan besar ke transistor yang lebih kecil, lalu ke sirkuit terpadu (chip), hingga akhirnya mikroprosesor yang memungkinkan komputer ada di saku kita hari ini.</p>
+            
+            <p>Kini, kita berada di ambang revolusi baru dengan <strong>Kecerdasan Buatan (AI)</strong> dan <strong>Komputasi Kuantum</strong>, di mana komputer tidak lagi hanya menghitung, tetapi juga "berpikir" dan memproses data dengan kecepatan yang sebelumnya dianggap mustahil.</p>
+        </div>
+    </div>
+
+    <script>
+        // DATA JAVASCRIPT
+        const dataGen = {
+            1: {
+                title: "Generasi Pertama (1940 - 1956)",
+                img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTu7WOWQwTTTFimgCbJM4aVoWQeA0Zolxa-Qw&s",
+                tech: "Tabung Vakum (Vacuum Tubes)",
+                desc: "Komputer awal yang sangat besar, mengonsumsi daya listrik luar biasa, dan menghasilkan panas berlebih.",
+                points: [
+                    "Menggunakan bahasa mesin tingkat rendah",
+                    "Penyimpanan data pada drum magnetik",
+                    "Hanya bisa menyelesaikan satu masalah dalam satu waktu"
+                ],
+                examples: "ENIAC, EDVAC, UNIVAC I"
+            },
+            2: {
+                title: "Generasi Kedua (1956 - 1963)",
+                img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR_F26qFfR3pS9UvD0Xp2v2L7UqL8F_o0XWqA&s",
+                tech: "Transistor",
+                desc: "Penemuan transistor menggantikan tabung vakum. Komputer menjadi lebih kecil, lebih cepat, dan lebih murah.",
+                points: [
+                    "Pengenalan bahasa pemrograman COBOL dan FORTRAN",
+                    "Lebih efisien dalam penggunaan energi",
+                    "Mulai menggunakan memori inti magnetik"
+                ],
+                examples: "IBM 7094, CDC 1604, UNIVAC LARC"
+            },
+            3: {
+                title: "Generasi Ketiga (1964 - 1971)",
+                img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTBknZJQ-GLlFTB4FCIAVAWWzSCgdnOrGi-UQ&sg",
+                tech: "Sirkuit Terpadu (Integrated Circuits)",
+                desc: "Transistor diperkecil dan diletakkan di atas chip silikon (semikonduktor), meningkatkan kecepatan secara drastis.",
+                points: [
+                    "Pengguna berinteraksi melalui keyboard dan monitor",
+                    "Lahirnya Sistem Operasi (OS)",
+                    "Dapat menjalankan banyak aplikasi secara bersamaan (Multi-programming)"
+                ],
+                examples: "IBM 360, PDP-8, Honeywell-6000"
+            },
+            4: {
+                title: "Generasi Keempat (1971 - Sekarang)",
+                img: "https://belajar-komputer-mu.com/wp-content/uploads/2008/11/sejarah-komputer-4.jpg",
+                tech: "Microprocessor (VLSI)",
+                desc: "Ribuan sirkuit terpadu dimasukkan ke dalam satu chip silikon tunggal. Era komputer pribadi (PC) dimulai.",
+                points: [
+                    "Perkembangan teknologi LSI dan VLSI",
+                    "Lahirnya Internet dan Graphical User Interface (GUI)",
+                    "Perangkat menjadi sangat portabel (Laptop, Smartphone)"
+                ],
+                examples: "Apple II, IBM PC, Pentium Series"
+            },
+            5: {
+                title: "Generasi Kelima (Sekarang & Masa Depan)",
+                img: "https://blue.kumparan.com/image/upload/fl_progressive,fl_lossy,c_fill,f_auto,q_auto:best,w_640/v1634025439/01jhm3zyp330bxsq189ehzmr5p.jpg",
+                tech: "Kecerdasan Buatan (AI)",
+                desc: "Berfokus pada pengembangan perangkat yang dapat merespons bahasa manusia dan mampu belajar sendiri.",
+                points: [
+                    "Pemrosesan Paralel dan Superkonduktor",
+                    "Pengenalan suara (Voice Recognition)",
+                    "Pengembangan Komputasi Kuantum dan Nanoteknologi"
+                ],
+                examples: "Google Assistant, Superkomputer Fugaku, Robotika AI"
+            }
+        };
+
+        function changeGen(num) {
+            const loader = document.getElementById('loader');
+            const img = document.getElementById('gen-img');
+            const body = document.getElementById('content-body');
+            const buttons = document.querySelectorAll('.tab-btn');
+
+            loader.style.display = 'flex';
+            body.classList.add('loading-blur');
+            img.classList.add('loading-blur');
+
+            setTimeout(() => {
+                buttons.forEach((btn, index) => {
+                    btn.classList.toggle('active', index === num - 1);
+                });
+
+                const item = dataGen[num];
+                img.src = item.img;
+                body.innerHTML = `
+                    <h2>${item.title}</h2>
+                    <p><span class="highlight">${item.tech}</span></p>
+                    <p style="font-size: 1.1rem; line-height: 1.6;">${item.desc}</p>
+                    <h4 style="margin-bottom: 8px;">Karakteristik Utama:</h4>
+                    <ul>
+                        ${item.points.map(p => `<li>${p}</li>`).join('')}
+                    </ul>
+                    <div class="example-box">
+                        <strong>Contoh Populer:</strong> ${item.examples}
+                    </div>
+                `;
+
+                loader.style.display = 'none';
+                body.classList.remove('loading-blur');
+                img.classList.remove('loading-blur');
+            }, 700);
+        }
+
+        window.onload = () => changeGen(1);
+    </script>
+
+    <!-- FOOTER START -->
+<footer class="site-footer">
+    <div class="footer-container">
+        
+        <div class="footer-brand">
+            <h3>Sejarah Teknologi Informasi</h3>
+            <p>Media pembelajaran interaktif tentang perkembangan komputer dari generasi ke generasi.</p>
+        </div>
+
+        <div class="footer-links">
+            <h4>Navigasi</h4>
+            <ul>
+                <li><a onclick="changeGen(1)">Generasi 1</a></li>
+                <li><a onclick="changeGen(2)">Generasi 2</a></li>
+                <li><a onclick="changeGen(3)">Generasi 3</a></li>
+                <li><a onclick="changeGen(4)">Generasi 4</a></li>
+                <li><a onclick="changeGen(5)">Generasi 5</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-info">
+            <h4>Informasi</h4>
+            <p>Website edukasi teknologi komputer</p>
+            <p>Dibuat untuk media pembelajaran siswa</p>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        © 2026 Credit By Pratama PPLG Tel 1
+    </div>
+</footer>
+
+<style>
+.site-footer {
+    margin-top: 40px;
+    width: 100%;
+    background: var(--card-bg);
+    border-top: 2px solid #5f9cec;
+    border-radius: 20px;
+}
+
+.footer-container {
+    max-width: 850px;
+    margin: auto;
+    padding: 30px 20px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+.site-footer h3 {
+    margin-bottom: 10px;
+    color: var(--primary);
+}
+
+.site-footer h4 {
+    margin-bottom: 10px;
+}
+
+.site-footer p {
+    color: var(--text-muted);
+    line-height: 1.6;
+}
+
+.site-footer ul {
+    list-style: none;
+    padding: 0;
+}
+
+.site-footer ul li {
+    margin-bottom: 6px;
+}
+
+.site-footer a {
+    text-decoration: none;
+    color: var(--text-muted);
+    transition: 0.3s;
+}
+
+.site-footer a:hover {
+    color: var(--primary);
+}
+
+.footer-bottom {
+    text-align: center;
+    padding: 15px;
+    font-size: 14px;
+    color: var(--text-muted);
+    border-top: 1px solid #2c64ac;
+}
+</style>
+<!-- FOOTER END -->
+</body>
+</html>
